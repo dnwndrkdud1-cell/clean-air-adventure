@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7df">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; font-src 'self' file:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:; base-uri 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+  <title>맑은숨 마을 대모험 · R2 제안 시안</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="fit.css">
+  <script src="characters.js" defer></script>
+  <script src="scenes.js" defer></script>
+  <script src="icons.js" defer></script>
+  <script src="art.js" defer></script>
+  <script src="renderer.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body data-screen="select" data-step="0">
+  <div id="landscape" aria-hidden="true"></div>
+  <div id="tools" role="group" aria-label="놀이 설정">
+    <button class="paper" id="teacher" aria-haspopup="dialog">교사용</button>
+    <button class="square" id="sound" aria-label="효과음" aria-pressed="false" title="효과음 켜기"></button>
+    <button class="square" id="motion" aria-label="움직임 줄이기" aria-pressed="false" title="움직임 줄이기"></button>
+    <button class="square" id="help" aria-label="놀이 방법" title="놀이 방법" aria-haspopup="dialog"></button>
+    <button class="square" id="reset" aria-label="처음으로" title="처음으로" aria-haspopup="dialog" hidden></button>
+  </div>
+  <main>
+    <section id="select" aria-labelledby="title">
+      <h1 id="title" aria-label="맑은숨 마을 대모험">
+        <span class="name" aria-hidden="true">맑은숨 마을</span>
+        <span class="journey" aria-hidden="true"><span>대</span><span>모</span><span>험</span></span>
+      </h1>
+      <h2 id="choose">함께 떠날 친구를 골라요!</h2>
+      <div id="friends" role="group" aria-labelledby="choose"></div>
+      <button class="action" id="start"></button>
+      <button class="paper" id="switch-friends"></button>
+      <div class="hints" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> 친구 선택 <kbd>Enter</kbd> 모험 시작</div>
+    </section>
+    <section id="adventure" aria-labelledby="place" hidden>
+      <div id="hud"><h1 id="place"></h1><div id="water" aria-live="polite"></div><div id="progress"></div></div>
+      <div class="world">
+        <div id="field" aria-label="마을 지도" role="group">
+          <canvas id="tiles" aria-hidden="true"></canvas>
+          <div id="dews"></div>
+          <div id="player" aria-hidden="true"></div>
+          <button id="target" aria-label="꽃으로 걸어가기"></button>
+        </div>
+      </div>
+      <div id="controls">
+        <div id="quest"><div id="coach" aria-hidden="true"></div><div><h2 id="goal"></h2><p id="guide"></p></div></div>
+        <div id="directions" aria-label="한 칸 걷기" role="group"></div>
+      </div>
+    </section>
+    <section id="encounter" hidden aria-labelledby="question">
+      <div class="story">
+        <div id="scene" aria-hidden="true"></div>
+        <div class="speech"><div id="chapter"></div><h2 id="question" tabindex="-1"></h2></div>
+      </div>
+      <div id="response"></div>
+    </section>
+    <section id="matching" class="panel" hidden aria-labelledby="match-title">
+      <h2 id="match-title" tabindex="-1">그림 짝 맞추기</h2>
+      <p id="pair-note" aria-live="polite"></p>
+      <div id="cards" role="group" aria-label="그림 짝 맞추기"></div>
+      <div class="match-foot"><button id="pair-go" class="action" hidden></button><div id="match-score" role="img"></div></div>
+    </section>
+    <section id="end" hidden aria-labelledby="finish">
+      <h1 id="finish" tabindex="-1">맑은숨 정원 완성!</h1>
+      <p>연기를 피해 믿을 수 있는 어른에게 알려요.</p>
+      <div id="party" aria-hidden="true"></div>
+      <div id="garden" role="img" aria-label="아홉 송이 꽃이 핀 정원"></div>
+      <div id="harvest"></div>
+      <button class="action" id="replay">다시 놀기</button>
+    </section>
+  </main>
+  <div class="sr" role="status" aria-atomic="true" id="status"></div>
+  <dialog class="panel" id="instructions" aria-labelledby="how">
+    <h2 id="how">놀이 방법</h2>
+    <ol id="steps"></ol>
+    <button class="action" id="close-help" autofocus>알겠어요</button>
+  </dialog>
+  <dialog class="panel" id="teachers" aria-labelledby="teacher-title">
+    <div class="teacher-heading"><div id="teacher-avatar" aria-hidden="true"></div>
+      <div><h2 id="teacher-title" tabindex="-1" autofocus>교사용 안내</h2><p>초등 1~2학년 · 시간 제한 없음</p></div>
+    </div>
+    <div id="teacher-menu" role="group" aria-label="수업 자료">
+      <button data-page="0" aria-pressed="true">진행</button>
+      <button data-page="1" aria-pressed="false">말 연습</button>
+      <button data-page="2" aria-pressed="false">세 물질</button>
+      <button data-page="3" aria-pressed="false">시안·AR</button>
+    </div>
+    <div id="teacher-body" aria-live="polite"></div>
+    <button class="action" id="close-teacher">게임으로</button>
+  </dialog>
+  <dialog class="panel" id="fact" aria-labelledby="fact-title" aria-describedby="fact-body">
+    <h2 id="fact-title">담배 연기 속 해로운 물질</h2>
+    <div id="fact-art"></div><p id="fact-body"></p>
+    <button class="action" id="close-fact" autofocus>알겠어요</button>
+  </dialog>
+  <dialog class="panel" id="confirm" aria-labelledby="ask" aria-describedby="lost">
+    <h2 id="ask">처음으로 갈까요?</h2>
+    <p id="lost">모은 꽃과 물방울이 사라져요.</p>
+    <div class="two"><button class="action" id="cancel-reset" autofocus>계속 놀기</button><button class="action paper" id="confirm-reset">처음으로</button></div>
+  </dialog>
+  <noscript>게임을 열려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+</body>
+</html>

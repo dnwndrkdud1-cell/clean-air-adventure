@@ -1,0 +1,130 @@
+@font-face{font-family:Jua;src:url(assets/Jua-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+:root{
+ --ink:#203f40;--forest:#126251;--deep:#115445;--red:#bf4c32;--gold:#ffda70;--paper:#fffcf3;
+ --focus:#6630ae;--sky:#d4f0ea;--line:#eddfc4;--tint:#e2f3eb;
+ --lift:0 5px 13px #49381c29;--rest:inset 0 -4px 0 #ecdcbf,0 4px 10px #51391e26;
+ --pad:clamp(12px,2.6svh,28px);--tool:clamp(48px,6svh,58px);--top:calc(var(--tool) + var(--pad) * 2);
+ font:400 18px/1.28 Jua,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--sky);
+ font-variant-numeric:tabular-nums;scrollbar-color:#70a895 #fbf4de;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,ol,ul{padding:0;margin:0}
+body{text-align:center;word-break:keep-all;overflow-wrap:break-word;min-height:100svh}
+h1,h2,h3,strong{font-weight:400;text-wrap:balance}
+::selection{background:#ffda70;color:#214840}
+button{border:0;margin:0;padding:0;appearance:none;background:none;font:inherit;line-height:1.2;letter-spacing:inherit;cursor:pointer;touch-action:manipulation;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:44px;min-width:44px;transition:translate .16s,box-shadow .18s,background .18s;user-select:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid var(--focus);outline-offset:4px}
+[tabindex="-1"]:focus{outline:0}
+button:disabled{cursor:default}
+@media(hover:hover){button:enabled:hover{translate:0 -3px}}
+button:enabled:active{translate:0 2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#status{top:0;left:0}
+.icon{display:inline-block;flex:none;width:1em;height:1em;vertical-align:middle;pointer-events:none}
+.actor{display:block;pointer-events:none;user-select:none;object-fit:contain;max-width:100%}
+.pet{aspect-ratio:1;background-size:800% 400%;background-position:0 0;background-repeat:no-repeat;image-rendering:pixelated}
+.pet.idle{animation:blink 4s steps(1) infinite}
+.pet.walk{animation:walk .44s steps(1) infinite}
+.pet.joy{background-position-x:85.7143%;animation:jump .55s steps(1)}
+@keyframes blink{93%{background-position-x:0}95%{background-position-x:14.285714%}100%{background-position-x:0}}
+@keyframes walk{0%{background-position-x:28.5714%}25%{background-position-x:42.8571%}50%{background-position-x:57.1429%}75%{background-position-x:71.4286%}}
+@keyframes jump{35%{background-position-x:100%;transform:translateY(-6%)}76%{background-position-x:85.7143%;transform:translateY(0)}}
+#landscape{position:fixed;inset:0;background:#d7efe2 url(assets/park.svg) center / cover no-repeat;pointer-events:none}
+body[data-place=school] #landscape{background-image:url(assets/school.svg)}
+body[data-place=home] #landscape{background-image:url(assets/home.svg)}
+body:not([data-screen=select]):not([data-screen=end]) #landscape:after{content:"";position:absolute;inset:0;background:#fff7e13b}
+body[data-screen=map] #landscape:after{background:#fff7e18a}
+main{position:relative;display:grid;place-items:center;min-height:100svh;padding:var(--top) 0 var(--pad)}
+body[data-screen=select] main{padding:0}
+section{width:100%;min-width:0}
+#tools{position:absolute;top:var(--pad);left:clamp(14px,2.6vw,52px);right:clamp(14px,2.6vw,52px);display:flex;gap:12px;z-index:5;pointer-events:none}
+#tools button{pointer-events:auto}
+.square,.paper{background:var(--paper);box-shadow:var(--rest);border-radius:16px}
+.square{width:var(--tool);height:var(--tool);font-size:calc(var(--tool) * .48);padding-bottom:3px}
+.square[aria-pressed=true]{background:var(--deep);color:white;box-shadow:inset 0 -4px #08382f,var(--lift)}
+#teacher{margin-right:auto;height:var(--tool);font-size:clamp(18px,2.55svh,24px);gap:5px;padding:0 17px 3px 8px}
+#teacher .actor{height:92%}
+.action{position:relative;min-height:clamp(60px,8.1svh,80px);font-size:clamp(24px,3.6svh,36px);padding:.35em 1.3em .55em;border-radius:22px;background:var(--gold);color:#47321d;box-shadow:inset 0 -6px #efac38,inset 0 3px #ffefab,0 5px 12px #6440163b}
+.action .icon{font-size:.88em}
+.action.paper{background:var(--paper);box-shadow:var(--rest)}
+/* The cover uses the whole park as the play space. */
+#select{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4.5svh 12px 3svh;min-height:100svh}
+#title,#finish{font-size:clamp(48px,min(10.4svh,9vw),96px);line-height:1;letter-spacing:-.03em;color:#165d51;filter:drop-shadow(0 .06em .02em #bda47770)}
+#title>span,#finish{paint-order:stroke fill;-webkit-text-stroke:.16em #fffdf2}
+#title{position:relative;z-index:1}
+.name{display:block;transform:rotate(-2deg)}
+.journey{font-size:1.12em;color:var(--red);display:flex;align-items:center;justify-content:center;gap:.025em}
+.journey>span:nth-child(1){transform:rotate(-6deg)}
+.journey>span:nth-child(2){transform:translateY(-.033em)}
+.journey>span:nth-child(3){transform:rotate(5deg)}
+.journey:before,.journey:after{content:"";width:.65em;height:.57em;background:url(assets/sprig.svg) center/contain no-repeat;margin:0 .12em}
+.journey:after{transform:scaleX(-1)}
+#choose,#end>p{margin-top:2.5svh;background:#fffdf3;box-shadow:0 4px 13px #4e56321a;border-radius:35px;padding:.32em 1.1em .38em;font-size:clamp(23px,3.5svh,34px);position:relative}
+#choose:after{content:"";position:absolute;top:97%;left:calc(50% - 12px);border:12px solid transparent;border-top-color:#fffdf3}
+#friends{display:flex;justify-content:center;gap:min(4vw,5svh);margin:2.6svh 0 3.3svh;max-width:100%}
+.friend{flex-direction:column;gap:1.2svh;border-radius:22px;width:min(30svh,34vw,310px);min-width:0}
+.portrait{position:relative;display:flex;justify-content:center;align-items:flex-end;width:100%;height:min(32svh,34vw,334px)}
+.portrait:before{content:"";position:absolute;bottom:0;width:77%;height:11%;border-radius:50%;background:#77532929}
+.portrait .actor{position:relative;height:calc(var(--size) * 94%);transition:transform .25s ease-out}
+.friend[aria-pressed=true] .portrait:before{background:#ffdc61;box-shadow:0 0 0 4px var(--paper),var(--lift)}
+.friend[aria-pressed=true] .actor{transform:translateY(-3%);animation:greet .41s ease-out}
+@keyframes greet{0%{transform:translateY(0)}50%{transform:translateY(-7%) rotate(-2deg)}}
+.tag{display:flex;align-items:center;justify-content:center;gap:.32em;border-radius:30px;min-width:79%;background:var(--paper);box-shadow:var(--lift);font-size:clamp(22px,3.1svh,32px);padding:.34em .72em .4em;white-space:nowrap}
+.badge{display:none}
+.friend[aria-pressed=true] .tag{color:white;background:var(--forest)}
+.friend[aria-pressed=true] .badge{display:grid;place-items:center;width:.96em;height:.96em;border-radius:100%;color:var(--deep);background:white}
+.badge .icon{font-size:.68em}
+#friends[data-kind=pets]{gap:min(3vw,34px)}
+[data-kind=pets] .friend{width:min(28vw,25svh,252px)}
+[data-kind=pets] .portrait{align-items:center}
+[data-kind=pets] .portrait:before{bottom:10%}
+[data-kind=pets] .actor{height:auto;width:88%}
+#start{min-width:min(38svh,90%);font-size:clamp(29px,4.4svh,42px);border-radius:26px}
+#switch-friends{position:absolute;bottom:var(--pad);left:2.6vw;font-size:clamp(19px,2.6svh,25px);padding:.34em .67em .47em;gap:.46em}
+#switch-friends .icon{font-size:.78em}
+.thumbs{display:flex;align-items:center}
+.thumbs .actor{width:1.42em;height:1.42em}
+.thumbs .actor+.actor{margin-left:-.32em}
+.hints{display:flex;align-items:center;gap:6px;margin-top:2.5svh;font-size:clamp(16px,2.2svh,22px);color:#433922}
+kbd{font:600 .78em/1.45 system-ui,sans-serif;padding:0 .5em .08em;background:#fffef4;border-radius:7px;box-shadow:0 2px 3px #755f3c4d}
+kbd:last-child{margin-left:10px}
+/* Three original 13 by 8 board layouts with an unobstructed foot position. */
+#adventure{--key:clamp(50px,6.7svh,66px);width:min(94%,calc((100svh - var(--top) - var(--pad) - var(--key) * 2 - 112px) * 1.625),1080px);display:grid;gap:12px}
+#hud,#quest,.world,.panel,.speech{background:var(--paper);box-shadow:var(--lift);border-radius:24px}
+#hud{display:flex;align-items:center;padding:10px clamp(14px,2vw,28px);gap:1em;font-size:clamp(22px,3.15svh,30px)}
+#place,#water,#progress,#harvest,#chapter,.earned{display:flex;align-items:center;justify-content:center;gap:.34em}
+#place{font-size:1.16em;margin-right:auto}
+#place small,#chapter span{font-size:.76em;color:#4a6558}
+.world{padding:8px}
+#field{position:relative;aspect-ratio:13/8;border-radius:17px;cursor:pointer;isolation:isolate;touch-action:manipulation}
+#tiles{display:block;width:100%;height:100%;border-radius:inherit;image-rendering:pixelated}
+#player,#target,#dews{position:absolute;transform:translate(-50%,-50%);width:7.6923%;aspect-ratio:1}
+#player{width:10.5%;pointer-events:none;transition:left .14s linear,top .14s linear;z-index:2;display:flex;flex-direction:column;justify-content:end;align-items:center}
+#player:before{content:"";position:absolute;width:68%;height:16%;border-radius:50%;bottom:7%;background:#553b2866}
+#player .actor{height:126%;flex:none;position:relative;filter:drop-shadow(0 1px 1px #fff)}
+#player .pet{height:auto;width:90%}
+#player.west img{transform:scaleX(-1)}
+#player.walking img{animation:stride .28s ease-in-out infinite}
+@keyframes stride{25%,75%{translate:0 -5%}50%{rotate:4deg}100%{rotate:-4deg}}
+#target,#dews{min-width:44px;min-height:44px;display:grid;place-items:center;z-index:1}
+#target{border-radius:50%;background:#fff6ba;box-shadow:0 0 0 3px white,var(--lift);border:3px solid #804129}
+#target .icon{width:73%;height:73%}
+#target:before{content:"";position:absolute;bottom:113%;border:clamp(8px,1.2vw,15px) solid transparent;border-top:clamp(11px,1.4vw,19px) solid #924125;border-bottom:none;animation:float 1.8s ease-in-out infinite}
+@keyframes float{50%{translate:0 -28%}}
+#dews button{width:100%;height:100%;border-radius:50%}
+#dews .icon{width:64%;height:64%;filter:drop-shadow(0 2px 1px white)}
+#controls{display:flex;align-items:center;justify-content:space-between;gap:22px}
+#quest{display:flex;text-align:left;align-items:center;padding:8px 18px;gap:10px;flex:1;min-height:calc(var(--key) * 2 + 8px)}
+#coach .actor{height:calc(var(--key)*1.75)}
+#goal{font-size:clamp(24px,3.7svh,35px)}
+#guide{color:#325846;font-size:clamp(20px,2.8svh,27px)}
+#directions{display:grid;grid-template-areas:". up ." "left down right";gap:8px}
+#directions button{width:var(--key);height:var(--key)}
+[data-dir=up]{grid-area:up}
+[data-dir=left]{grid-area:left}
+[data-dir=right]{grid-area:right}
+[data-dir=down]{grid-area:down}
+[data-dir=left] .icon{rotate:-90deg}
+[data-dir=right] .icon{rotate:90deg}
+[data-dir=down] .icon{rotate:180deg}
