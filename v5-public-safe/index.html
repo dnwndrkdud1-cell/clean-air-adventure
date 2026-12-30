@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; font-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>맑은 숨 교실 · 흡연 예방 선택 놀이</title>
+  <link rel="icon" href="icons/wind.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="lesson.js"></script>
+</head>
+<body>
+  <a class="skip" href="#question">활동으로 바로 가기</a>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <img src="icons/wind.svg" alt="" width="44" height="44">
+        <span>맑은 숨 교실</span><span class="subject">흡연 예방 놀이</span>
+      </div>
+      <div class="tools">
+        <button id="size" aria-pressed="false"><b aria-hidden="true">가<span>+</span></b>큰 글씨</button>
+        <button id="motion" aria-pressed="false"><i class="pause" aria-hidden="true"></i>움직임 줄이기</button>
+        <button id="teacher" aria-haspopup="dialog"><i class="book" aria-hidden="true"></i>교사 모드</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="route">
+      <span class="count">장면 <strong id="number">01</strong> <span>/ 08</span></span>
+      <div class="track" id="track" role="progressbar" aria-label="현재 장면" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <button id="reset" aria-haspopup="dialog"><i aria-hidden="true" class="reset"></i>처음부터</button>
+    </div>
+    <section class="spread" aria-label="흡연 예방 선택 놀이">
+      <div class="art" id="art" data-view="park">
+        <svg class="park" aria-hidden="true" viewBox="0 0 560 560" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="var(--sky)"/><stop offset="1" stop-color="#e1f9ff"/>
+            </linearGradient>
+            <g id="cloud" fill="white">
+              <rect x="0" y="22" width="116" height="24" rx="12"/>
+              <circle cx="30" cy="25" r="18"/><circle cx="62" cy="24" r="24"/><circle cx="89" cy="29" r="15"/>
+            </g>
+            <g id="tree">
+              <rect x="-35" y="-159" width="70" height="123" rx="35" fill="currentColor"/>
+              <path d="M0-159a35 35 0 0 1 35 35v53A35 35 0 0 1 0-36Z" fill="#005c60" opacity=".14"/>
+              <path d="M0 0v-109M0-64l-18-19M0-83l14-16" fill="none" stroke="#185d5b" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <g id="grass" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+              <path d="m-7-1-5-6M0-3v-9m7 10 5-5"/>
+            </g>
+            <g id="petal">
+              <path d="M0 0v18" stroke="#147653" stroke-width="3"/>
+              <path fill="#fff" d="M0-4c-10-12-15 3-7 4-12 4-1 14 4 6 0 11 13 4 7-2 10 6 13-9 2-7 6-11-9-11-6-1"/>
+              <circle cy="0" r="4" fill="#ffb414"/>
+            </g>
+          </defs>
+          <path fill="url(#sky)" d="M0 0h560v350H0z"/>
+          <g class="sun">
+            <circle cx="455" cy="95" r="55" fill="#fff6ae" opacity=".42"/>
+            <circle cx="455" cy="95" r="42" fill="#ffcf36"/>
+          </g>
+          <use href="#cloud" transform="translate(-40 103) scale(1.4)" opacity=".88"/>
+          <use href="#cloud" transform="translate(397 116) scale(1.05)" opacity=".94"/>
+          <use href="#cloud" transform="translate(109 76) scale(.68)" opacity=".73"/>
+          <use href="#cloud" transform="translate(330 226) scale(.68)" opacity=".75"/>
+          <path fill="#93d5e2" d="M0 288Q89 191 174 254t165 5q131-76 221-19v118H0Z"/>
+          <path fill="#79c9bd" d="M0 273q82 44 206 6t208 30l146-30v77H0Z"/>
+          <path fill="#42ae94" d="M0 331v-40q29-23 63 14 32-26 71 6 50-25 72 4 17-17 42-6 17-25 49-8 17-23 39 1 62-35 91 3 20-17 39-3 42-44 94-23v66Z"/>
+          <path fill="#acea7a" d="M0 325Q210 308 560 327v233H0Z"/>
+          <path fill="#7ad676" d="M0 344q250-8 560 24v192H0Z"/>
+          <path fill="#ffedb2" d="M305 320c129 16 178 46 56 76C205 434 163 465 307 560h253v-95c-250-52 92-75-105-126q-58-15-124-19Z"/>
+          <path fill="#ffd27f" d="M305 320c129 16 178 46 56 76C205 434 163 465 307 560h66c-184-92-102-118 21-161 95-34 34-64-89-79Z"/>
+          <g fill="#60c46f">
+            <ellipse cx="86" cy="372" rx="118" ry="16"/><ellipse cx="537" cy="377" rx="88" ry="14"/>
+          </g>
+          <use href="#tree" transform="translate(407 335) scale(.62)" color="#44b771"/>
+          <use href="#tree" transform="translate(107 341) scale(.8)" color="#67c351"/>
+          <use href="#tree" transform="translate(48 375) scale(1.42)" color="#229e6c"/>
+          <use href="#tree" transform="translate(474 358) scale(1.09)" color="#41b76a"/>
+          <use href="#tree" transform="translate(545 374) scale(1.6)" color="#169876"/>
+          <g class="bench">
+            <ellipse cx="160" cy="441" rx="118" ry="13" fill="#32986a" opacity=".45"/>
+            <path d="M97 438v-88m121 88v-88M71 407v31m124-31v31" stroke="#155364" stroke-width="10" stroke-linecap="round"/>
+            <g fill="#c26129"><rect x="79" y="350" width="157" height="43" rx="5"/><rect x="55" y="403" width="178" height="11" rx="4"/></g>
+            <g fill="#ff9146"><rect x="77" y="345" width="159" height="21" rx="4"/><rect x="77" y="369" width="159" height="20" rx="4"/></g>
+            <path d="M77 393h157l-6 13H54Z" fill="#ffb851"/>
+            <path d="M74 401v-14h22m101 14v-14h21" fill="none" stroke="#165465" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+            <g class="smoke" stroke="#677e90" stroke-width="10" stroke-linecap="round" opacity=".83" fill="none">
+              <path d="M136 323c11-18-18-24-4-43M163 314c19-24-23-32-3-64M189 322c17-19-15-27 1-47"/>
+            </g>
+          </g>
+          <g class="board">
+            <path d="M98 430v-137m100 137v-137" stroke="#805232" stroke-width="13"/>
+            <rect x="71" y="275" width="154" height="116" fill="#ce722f" rx="10"/>
+            <rect x="79" y="283" width="138" height="100" fill="#fff7de" rx="4"/>
+            <path d="m117 330 22 22 41-45" fill="none" stroke="#0c8975" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+          </g>
+          <g class="sign">
+            <ellipse cx="485" cy="432" rx="33" ry="8" fill="#309667" opacity=".6"/>
+            <rect x="477" y="326" width="13" height="107" rx="6" fill="#174970"/>
+            <path d="M447 337h56l26 24-26 24h-56a6 6 0 0 1-6-6v-36a6 6 0 0 1 6-6Z" fill="#1554d8"/>
+            <path d="M459 361h42m-12-12 12 12-12 12" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </g>
+          <use href="#grass" transform="translate(282 381) scale(.8)" color="#2ba263"/>
+          <use href="#grass" transform="translate(191 487)" color="#248863"/>
+          <use href="#grass" transform="translate(355 346) scale(.6)" color="#349753"/>
+          <use href="#grass" transform="translate(534 429) scale(.9)" color="#218d54"/>
+          <path fill="#219765" d="M0 560V439q27-14 46 32 46-13 56 30 49-8 58 59Z"/>
+          <path fill="#0a805f" d="M560 560V429q-51 1-62 48-59-17-72 37-39-15-53 46Z"/>
+          <path fill="#39b666" d="M560 464q-33 8-28 47-60-1-70 49h98Z"/>
+          <use href="#petal" x="36" y="490"/><use href="#petal" x="85" y="515"/>
+          <use href="#petal" x="485" y="505"/><use href="#petal" x="533" y="471"/>
+          <use href="#petal" transform="translate(454 526) scale(.7)"/>
+          <path class="trail" d="M-2 220c72 50 196-20 182-65-15-46-91 12-30 49 21 13 62 1 96-22" stroke="white" stroke-width="5" stroke-dasharray="10 13" stroke-linecap="round" fill="none"/>
+        </svg>
+        <div class="location"><i class="pin" aria-hidden="true"></i><span id="place">공원 산책길</span></div>
+        <img class="symbol" id="symbol" src="icons/plane.svg" width="160" height="140" alt="">
+        <button id="practice"><i class="frame" aria-hidden="true"></i>그림 합성 체험<span>카메라 없음</span></button>
+      </div>
+      <div class="page">
+        <div id="story">
+          <div class="voice"><img src="icons/chat.svg" alt="" width="30" height="26"><span id="speaker"></span></div>
+          <p id="line"></p>
+        </div>
+        <h1 id="question" tabindex="-1" aria-describedby="speaker line"></h1>
+        <div id="choices" role="group" aria-labelledby="question"></div>
+        <div id="reply" hidden>
+          <p id="picked"></p>
+          <p id="reason"></p>
+          <button id="next" class="primary" aria-describedby="question reason"></button>
+        </div>
+        <div id="lab" hidden>
+          <p id="notice">그림 위에 종이비행기를 겹쳐 놓는 합성 놀이예요. 카메라를 쓰지 않아요. 실제 AR이 아니에요.</p>
+          <p id="task">벤치 옆에 담배 연기가 나요. 연기 없는 쪽으로 비행기를 옮겨 볼까요?</p>
+          <p id="where" role="status" aria-atomic="true"></p>
+          <div class="row">
+            <button id="left">왼쪽으로</button>
+            <button id="right">오른쪽으로</button>
+          </div>
+          <button id="back" class="primary">활동으로 돌아가기</button>
+        </div>
+        <noscript>이 활동은 자바스크립트를 켜고 다시 열어 주세요.</noscript>
+      </div>
+    </section>
+    <div class="hints" id="hints"></div>
+    <div class="sr" id="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+  <dialog id="panel" aria-labelledby="panelTitle">
+    <h2 id="panelTitle" tabindex="-1"></h2>
+    <div id="guide">
+      <p id="paused"></p>
+      <ol>
+        <li><b>1분 · 듣기</b> 그림 속 이야기를 읽어 주세요. 말하거나 가리키거나 듣기만 해도 좋아요.</li>
+        <li><b>2분 · 함께 고르기</b> “연기 없는 자리는 어디일까?” 힌트를 읽고 다시 고를 시간을 주세요.</li>
+        <li><b>1분 · 표현하기</b> “안 할래요”라고 하거나 고개를 저어 봐요. “선생님, 같이 가 주세요”도 연습해요.</li>
+        <li><b>1분 · 마무리</b> 거절하기, 연기 피하기, 믿을 만한 어른에게 알리기를 떠올려요.</li>
+      </ol>
+      <p>가족의 흡연 경험을 묻거나 담배를 권하는 역할을 맡기지 마세요. 어린이가 혼자 어른을 설득할 필요는 없어요.</p>
+      <details id="terms">
+        <summary>담배 연기 속 물질 설명하기</summary>
+        <p><b>니코틴</b>은 담배를 자꾸 찾게 만들 수 있어요.</p>
+        <p><b>타르</b>는 담배가 탈 때 생겨요. 폐 안에 끈끈하게 달라붙어 폐를 해칠 수 있어요.</p>
+        <p><b>일산화탄소</b>는 피가 우리 몸에 산소를 나르는 일을 방해해요.</p>
+      </details>
+      <div class="row"><button id="teacherReset">처음부터</button><button id="resume" class="primary">계속하기</button></div>
+    </div>
+    <div id="confirm" hidden>
+      <p>지금까지의 진행을 지우고 첫 장면으로 돌아가요.</p>
+      <div class="row"><button id="cancel">취소</button><button id="restart" class="primary">다시 시작</button></div>
+    </div>
+  </dialog>
+</body>
+</html>
